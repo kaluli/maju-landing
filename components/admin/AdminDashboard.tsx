@@ -18,6 +18,18 @@ export default function AdminDashboard({
   const [editing, setEditing] = useState<Obra | null>(null);
   const [creating, setCreating] = useState(false);
 
+  const [copiedId, setCopiedId] = useState("");
+
+  async function onCopyLink(obra: Obra) {
+    const url = `${window.location.origin}/obra/${obra.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedId(obra.id);
+    } catch {
+      prompt("Copiá el link:", url);
+    }
+  }
+
   async function load() {
     setLoading(true);
     setError("");
@@ -109,6 +121,12 @@ export default function AdminDashboard({
                   <td className="px-4 py-3 text-muted">{obra.categoria}</td>
                   <td className="px-4 py-3 text-accent">{obra.precio}</td>
                   <td className="px-4 py-3 text-right">
+                    <button
+                      onClick={() => onCopyLink(obra)}
+                      className="mr-3 text-muted transition-colors hover:text-accent"
+                    >
+                      {copiedId === obra.id ? "¡Copiado!" : "Copiar link"}
+                    </button>
                     <button
                       onClick={() => setEditing(obra)}
                       className="mr-3 text-muted transition-colors hover:text-foreground"

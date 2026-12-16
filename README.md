@@ -5,6 +5,7 @@ Landing de catálogo de obras fotográficas en venta, con panel de administraci�
 ## Qué hay
 
 - **Sitio público** (`/`): catálogo de obras. Cada tarjeta muestra la foto, el nombre, categoría/lugar/año y el precio. Al hacer clic se abre el detalle completo y el botón "Comprar" (WhatsApp o link).
+- **Link por obra** (`/obra/<id>`): abre la portada con esa obra a la vista, ideal para un NFC. En el admin se copia con "Copiar link". El link cambia si la obra se borra y se vuelve a cargar; editarla no lo cambia.
 - **Panel admin** (`/admin`): protegido por contraseña. Permite agregar, editar y borrar obras, con todos estos campos:
 
   Categoría · N.º · Obra · Tipo de impresión / papel · Enmarcado / terminación · Medidas · Lugar · Año · Precio (ARS) · Observaciones · Imagen (URL) · Link de compra · Orden.

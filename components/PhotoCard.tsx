@@ -12,10 +12,15 @@ export default function PhotoCard({
     .join(" · ");
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.02] text-left"
+    <a
+      href={`/obra/${obra.id}`}
+      onClick={(e) => {
+        // Con Cmd/Ctrl/Shift se abre como un link normal.
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        onClick();
+      }}
+      className="group block overflow-hidden rounded-lg border border-white/10 bg-white/[0.02] text-left"
     >
       <div className="aspect-[4/3] overflow-hidden">
         {obra.imagen ? (
@@ -43,6 +48,6 @@ export default function PhotoCard({
           <span className="shrink-0 text-sm text-accent">{obra.precio}</span>
         )}
       </div>
-    </button>
+    </a>
   );
 }

@@ -64,10 +64,10 @@ export default function ObraForm({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 sm:p-8 max-md:p-2">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-2xl rounded-lg border border-white/10 bg-[#141416] p-6"
+        className="w-full max-w-2xl rounded-lg border border-white/10 bg-[#141416] p-6 max-md:h-fit max-md:min-w-0 max-md:p-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl">
@@ -76,13 +76,13 @@ export default function ObraForm({
           <button
             type="button"
             onClick={onClose}
-            className="text-muted transition-colors hover:text-foreground"
+            className="text-muted transition-colors hover:text-foreground max-md:min-h-11 max-md:min-w-11"
           >
             Cerrar
           </button>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 max-sm:grid-cols-1 max-md:[&>*]:min-w-0">
           {OBRA_FIELDS.map((field) => (
             <div
               key={field.key}
@@ -153,18 +153,18 @@ export default function ObraForm({
 
         {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
 
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex justify-end gap-3 max-md:grid max-md:grid-cols-2">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/15 px-5 py-2 text-sm transition-colors hover:border-foreground"
+            className="rounded-full border border-white/15 px-5 py-2 text-sm transition-colors hover:border-foreground max-md:min-h-11"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-40 max-md:min-h-11"
           >
             {saving ? "Guardando..." : "Guardar"}
           </button>

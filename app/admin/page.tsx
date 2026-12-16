@@ -12,7 +12,7 @@ async function LoginGate() {
 
 export default function AdminPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6">
+    <main className="flex min-h-screen items-center justify-center px-6 max-md:min-h-dvh max-md:px-4">
       <Suspense fallback={<p className="text-sm text-muted">Cargando...</p>}>
         <LoginGate />
       </Suspense>

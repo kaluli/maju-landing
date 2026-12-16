@@ -48,7 +48,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading || !password}
-        className="mt-6 w-full rounded-full bg-foreground py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-40"
+        className="mt-6 w-full rounded-full bg-foreground py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-40 max-md:min-h-11"
       >
         {loading ? "Ingresando..." : "Ingresar"}
       </button>

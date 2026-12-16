@@ -20,3 +20,19 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Admin en móvil: sin zoom ni scroll horizontal. */
+@media (max-width: 767px) {
+  html.no-zoom,
+  html.no-zoom body {
+    touch-action: pan-x pan-y;
+    overflow-x: hidden;
+  }
+
+  /* Con menos de 16px, iPhone hace zoom al tocar un campo. */
+  .admin-root input,
+  .admin-root select,
+  .admin-root textarea {
+    font-size: 16px !important;
+  }
+}

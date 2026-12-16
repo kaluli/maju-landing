@@ -1,12 +1,57 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Catalog from "@/components/Catalog";
 import { site } from "@/data/site";
 import { listObras } from "@/lib/obras-db";
+import { Obra } from "@/lib/obras";
 
-export default async function Home() {
-  const obras = await listObras();
+function CatalogHeading({ count }: { count?: number }) {
+  return (
+    <div className="mb-8 flex items-end justify-between">
+      <h2 className="font-display text-2xl">Catálogo</h2>
+      {count !== undefined && (
+        <p className="text-sm text-muted">
+          {count} {count === 1 ? "obra" : "obras"}
+        </p>
+      )}
+    </div>
+  );
+}
 
+async function CatalogSection() {
+  // El catálogo se lee en cada visita, así los cambios del admin se ven al instante.
+  await connection();
+
+  let obras: Obra[];
+  try {
+    obras = await listObras();
+  } catch (error) {
+    console.error("No se pudo leer el catálogo:", error);
+    return (
+      <>
+        <CatalogHeading />
+        <p className="text-sm text-muted">
+          El catálogo no está disponible en este momento.
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <CatalogHeading count={obras.length} />
+      {obras.length === 0 ? (
+        <p className="text-sm text-muted">Todavía no hay obras publicadas.</p>
+      ) : (
+        <Catalog obras={obras} />
+      )}
+    </>
+  );
+}
+
+export default function Home() {
   return (
     <>
       <Header />
@@ -31,20 +76,9 @@ export default async function Home() {
         </section>
 
         <section id="catalogo" className="mx-auto max-w-6xl px-6 pb-24">
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="font-display text-2xl">Catálogo</h2>
-            <p className="text-sm text-muted">
-              {obras.length} {obras.length === 1 ? "obra" : "obras"}
-            </p>
-          </div>
-
-          {obras.length === 0 ? (
-            <p className="text-sm text-muted">
-              Todavía no hay obras publicadas.
-            </p>
-          ) : (
-            <Catalog obras={obras} />
-          )}
+          <Suspense fallback={<CatalogHeading />}>
+            <CatalogSection />
+          </Suspense>
         </section>
       </main>
 

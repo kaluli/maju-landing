@@ -12,9 +12,10 @@ function tokenFor(password: string) {
 }
 
 export async function isAdmin(): Promise<boolean> {
+  // cookies() va primero para que la ruta sea siempre dinámica, aun sin contraseña.
+  const store = await cookies();
   const password = process.env.ADMIN_PASSWORD;
   if (!password) return false;
-  const store = await cookies();
   const cookie = store.get(COOKIE_NAME);
   if (!cookie?.value) return false;
 

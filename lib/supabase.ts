@@ -2,10 +2,19 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 let client: SupabaseClient | null = null;
 
+// La integración de Supabase en Vercel crea las variables con el prefijo FERIA_.
+function credentials() {
+  return {
+    url: process.env.SUPABASE_URL || process.env.FERIA_SUPABASE_URL,
+    key:
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.FERIA_SUPABASE_SERVICE_ROLE_KEY,
+  };
+}
+
 export function isSupabaseConfigured() {
-  return Boolean(
-    process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY,
-  );
+  const { url, key } = credentials();
+  return Boolean(url && key);
 }
 
 export function getSupabase(): SupabaseClient {
@@ -15,10 +24,7 @@ export function getSupabase(): SupabaseClient {
       "Supabase no está configurado. Faltan SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY.",
     );
   }
-  client = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { persistSession: false } },
-  );
+  const { url, key } = credentials();
+  client = createClient(url!, key!, { auth: { persistSession: false } });
   return client;
 }

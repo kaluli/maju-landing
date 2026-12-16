@@ -48,4 +48,5 @@ npm run dev
 1. Subí el repo a GitHub.
 2. En Vercel, importá el repo (detecta Next.js solo).
 3. En **Settings → Environment Variables**, agregá `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y `ADMIN_PASSWORD`.
+   Si usás la integración de Supabase con el prefijo `FERIA_`, no hace falta cargar las dos primeras: la app toma `FERIA_SUPABASE_URL` y `FERIA_SUPABASE_SERVICE_ROLE_KEY`. La migración SQL hay que ejecutarla igual.
 4. Deploy. El admin queda en `https://tu-dominio/admin`.

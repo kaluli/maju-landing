@@ -1,14 +1,21 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/auth";
 import LoginForm from "@/components/admin/LoginForm";
 
-export default async function AdminPage() {
+async function LoginGate() {
   if (await isAdmin()) {
     redirect("/admin/dashboard");
   }
+  return <LoginForm />;
+}
+
+export default function AdminPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
-      <LoginForm />
+      <Suspense fallback={<p className="text-sm text-muted">Cargando...</p>}>
+        <LoginGate />
+      </Suspense>
     </main>
   );
 }

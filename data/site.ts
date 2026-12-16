@@ -5,5 +5,5 @@ export const site = {
   tagline: "Photography",
   description: "Catálogo de impresiones fotográficas en venta.",
   instagram: "https://www.instagram.com/majufranzan/",
-  whatsapp: "5491100000000",
+  whatsapp: "5492994761804",
 };

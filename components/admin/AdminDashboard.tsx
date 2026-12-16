@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Obra } from "@/lib/obras";
+import { site } from "@/data/site";
 import ObraForm from "@/components/admin/ObraForm";
 
 export default function AdminDashboard({
@@ -21,7 +22,7 @@ export default function AdminDashboard({
   const [copiedId, setCopiedId] = useState("");
 
   async function onCopyLink(obra: Obra) {
-    const url = `${window.location.origin}/obra/${obra.id}`;
+    const url = `${site.url}/obra/${obra.id}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiedId(obra.id);

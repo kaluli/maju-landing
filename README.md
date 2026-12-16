@@ -1,43 +1,37 @@
-# Maju Franzan Photography — Landing
+# Maju Franzan Photography — Landing + Admin
 
-Landing de catálogo de fotos en venta. Hecha con Next.js + Tailwind CSS, lista para deployar en Vercel.
+Landing de catálogo de obras fotográficas en venta, con panel de administración para editar precios y campos de cada obra. Hecha con Next.js + Tailwind CSS + Supabase (Postgres).
 
-## Cómo agregar / editar fotos
+## Qué hay
 
-Todo el contenido vive en un único archivo: [`data/photos.ts`](data/photos.ts).
+- **Sitio público** (`/`): catálogo de obras. Cada tarjeta muestra la foto, el nombre, categoría/lugar/año y el precio. Al hacer clic se abre el detalle completo y el botón "Comprar" (WhatsApp o link).
+- **Panel admin** (`/admin`): protegido por contraseña. Permite agregar, editar y borrar obras, con todos estos campos:
 
-Cada foto es un objeto con estos campos:
+  Categoría · N.º · Obra · Tipo de impresión / papel · Enmarcado / terminación · Medidas · Lugar · Año · Precio (ARS) · Observaciones · Imagen (URL) · Link de compra · Orden.
 
-| Campo    | Qué es                                             | Obligatorio |
-| -------- | -------------------------------------------------- | ----------- |
-| `id`     | Identificador único (números consecutivos sirven)  | Sí          |
-| `name`   | Nombre de la foto                                  | Sí          |
-| `price`  | Precio (texto, ej. `"$ 15.000"`)                   | Sí          |
-| `image`  | Link de la foto (URL de la imagen)                 | Sí          |
-| `link`   | Link de compra (opcional; si no va, abre WhatsApp) | No          |
+## Configuración
 
-```ts
-{
-  id: "7",
-  name: "Atardecer en el lago",
-  price: "$ 15.000",
-  image: "https://.../foto.jpg",
-  link: "https://...", // opcional
-},
+### 1. Supabase (base de datos)
+
+1. Creá una cuenta y un proyecto en [supabase.com](https://supabase.com).
+2. En **SQL Editor**, pegá y ejecutá el contenido de [`supabase/migration.sql`](supabase/migration.sql). Esto crea la tabla `obras`.
+3. Copiá las credenciales:
+   - **Project Settings → API**: `Project URL` → `SUPABASE_URL`.
+   - **Project Settings → API**: `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`.
+
+### 2. Variables de entorno
+
+Creá un archivo `.env.local` (copiá de `.env.example`):
+
+```env
+SUPABASE_URL="..."
+SUPABASE_SERVICE_ROLE_KEY="..."
+ADMIN_PASSWORD="tu-contraseña"
 ```
 
-### Configuración general
+### 3. Datos del sitio
 
-En el mismo archivo está el objeto `site`:
-
-- `brand`: nombre que se muestra en la landing.
-- `tagline`: subtítulo del hero.
-- `description`: descripción del hero.
-- `instagram`: link a tu Instagram.
-- `whatsapp`: número de WhatsApp (con código de país, sin `+` ni espacios). Ej: `5491100000000`.
-
-Cuando una foto **no tiene `link`**, el botón "Comprar" abre WhatsApp con un mensaje pre-armado:
-`Hola! Quiero comprar la foto "nombre" (precio).`
+Editá [`data/site.ts`](data/site.ts): nombre, tagline, descripción, Instagram y número de WhatsApp (con código de país, sin `+` ni espacios, ej. `5491100000000`).
 
 ## Desarrollo
 
@@ -46,12 +40,12 @@ npm install
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000).
+- Sitio: [http://localhost:3000](http://localhost:3000)
+- Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-## Build y deploy
+## Deploy en Vercel
 
-```bash
-npm run build
-```
-
-Subí el repo a GitHub y conectalo en Vercel (framework Next.js, se detecta solo).
+1. Subí el repo a GitHub.
+2. En Vercel, importá el repo (detecta Next.js solo).
+3. En **Settings → Environment Variables**, agregá `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y `ADMIN_PASSWORD`.
+4. Deploy. El admin queda en `https://tu-dominio/admin`.

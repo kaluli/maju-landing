@@ -1,9 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PhotoCard from "@/components/PhotoCard";
-import { photos, site } from "@/data/photos";
+import Catalog from "@/components/Catalog";
+import { site } from "@/data/site";
+import { listObras } from "@/lib/obras-db";
 
-export default function Home() {
+export default async function Home() {
+  const obras = await listObras();
+
   return (
     <>
       <Header />
@@ -27,22 +30,21 @@ export default function Home() {
           </a>
         </section>
 
-        <section
-          id="catalogo"
-          className="mx-auto max-w-6xl px-6 pb-24"
-        >
+        <section id="catalogo" className="mx-auto max-w-6xl px-6 pb-24">
           <div className="mb-8 flex items-end justify-between">
             <h2 className="font-display text-2xl">Catálogo</h2>
             <p className="text-sm text-muted">
-              {photos.length} {photos.length === 1 ? "foto" : "fotos"}
+              {obras.length} {obras.length === 1 ? "obra" : "obras"}
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {photos.map((photo) => (
-              <PhotoCard key={photo.id} photo={photo} />
-            ))}
-          </div>
+          {obras.length === 0 ? (
+            <p className="text-sm text-muted">
+              Todavía no hay obras publicadas.
+            </p>
+          ) : (
+            <Catalog obras={obras} />
+          )}
         </section>
       </main>
 

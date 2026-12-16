@@ -1,4 +1,4 @@
-import { site } from "@/data/photos";
+import { site } from "@/data/site";
 
 export default function Header() {
   return (

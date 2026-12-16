@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Otro proyecto anidado, no pertenece a este repo:
+    "screenshot-soul-replica-87/**",
   ]),
 ]);
 

@@ -32,9 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
+
+# otro proyecto anidado (no pertenece a este repo)
+/screenshot-soul-replica-87
 
 # typescript
 *.tsbuildinfo

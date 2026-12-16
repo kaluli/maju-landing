@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maju Franzan Photography — Landing
 
-## Getting Started
+Landing de catálogo de fotos en venta. Hecha con Next.js + Tailwind CSS, lista para deployar en Vercel.
 
-First, run the development server:
+## Cómo agregar / editar fotos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Todo el contenido vive en un único archivo: [`data/photos.ts`](data/photos.ts).
+
+Cada foto es un objeto con estos campos:
+
+| Campo    | Qué es                                             | Obligatorio |
+| -------- | -------------------------------------------------- | ----------- |
+| `id`     | Identificador único (números consecutivos sirven)  | Sí          |
+| `name`   | Nombre de la foto                                  | Sí          |
+| `price`  | Precio (texto, ej. `"$ 15.000"`)                   | Sí          |
+| `image`  | Link de la foto (URL de la imagen)                 | Sí          |
+| `link`   | Link de compra (opcional; si no va, abre WhatsApp) | No          |
+
+```ts
+{
+  id: "7",
+  name: "Atardecer en el lago",
+  price: "$ 15.000",
+  image: "https://.../foto.jpg",
+  link: "https://...", // opcional
+},
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Configuración general
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+En el mismo archivo está el objeto `site`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `brand`: nombre que se muestra en la landing.
+- `tagline`: subtítulo del hero.
+- `description`: descripción del hero.
+- `instagram`: link a tu Instagram.
+- `whatsapp`: número de WhatsApp (con código de país, sin `+` ni espacios). Ej: `5491100000000`.
 
-## Learn More
+Cuando una foto **no tiene `link`**, el botón "Comprar" abre WhatsApp con un mensaje pre-armado:
+`Hola! Quiero comprar la foto "nombre" (precio).`
 
-To learn more about Next.js, take a look at the following resources:
+## Desarrollo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Abrí [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Build y deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Subí el repo a GitHub y conectalo en Vercel (framework Next.js, se detecta solo).

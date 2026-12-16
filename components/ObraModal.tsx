@@ -11,13 +11,11 @@ function buyHref(obra: Obra) {
 
 const DETAILS: { key: keyof Obra; label: string }[] = [
   { key: "categoria", label: "Categoría" },
-  { key: "numero", label: "N.º" },
   { key: "tipo_impresion", label: "Tipo de impresión / papel" },
   { key: "enmarcado", label: "Enmarcado / terminación" },
   { key: "medidas", label: "Medidas" },
   { key: "lugar", label: "Lugar" },
   { key: "anio", label: "Año" },
-  { key: "precio", label: "Precio (ARS)" },
   { key: "observaciones", label: "Observaciones" },
 ];
 

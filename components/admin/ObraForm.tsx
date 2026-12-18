@@ -115,7 +115,7 @@ export default function ObraForm({
             <input
               value={values.imagen}
               onChange={(e) => set("imagen", e.target.value)}
-              placeholder="https://..."
+              placeholder="Dirección de la imagen o link de Pixieset"
               className="w-full rounded-md border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-accent"
             />
             {values.imagen && (

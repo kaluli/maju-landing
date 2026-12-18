@@ -1,6 +1,7 @@
 import { isAdmin } from "@/lib/auth";
 import { createObra, listObras } from "@/lib/obras-db";
 import { ObraInput } from "@/lib/obras";
+import { resolverImagen } from "@/lib/pixieset";
 
 export async function GET() {
   if (!(await isAdmin())) {
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Cuerpo inválido" }, { status: 400 });
   }
   try {
+    body.imagen = await resolverImagen(body.imagen ?? "");
     const obra = await createObra(body);
     return Response.json(obra, { status: 201 });
   } catch (e) {

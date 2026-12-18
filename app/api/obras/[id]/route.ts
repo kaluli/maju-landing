@@ -1,6 +1,7 @@
 import { isAdmin } from "@/lib/auth";
 import { deleteObra, updateObra } from "@/lib/obras-db";
 import { ObraInput } from "@/lib/obras";
+import { resolverImagen } from "@/lib/pixieset";
 
 export async function PUT(
   request: Request,
@@ -15,6 +16,7 @@ export async function PUT(
     return Response.json({ error: "Cuerpo inválido" }, { status: 400 });
   }
   try {
+    body.imagen = await resolverImagen(body.imagen ?? "");
     const obra = await updateObra(id, body);
     return Response.json(obra);
   } catch (e) {
